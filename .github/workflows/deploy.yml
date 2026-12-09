@@ -1,10 +1,4 @@
 name: Build and Deploy
-env:
-  CI: false
-  GITHUB_USERNAME: "nimitmk7"
-  REACT_APP_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This is automatically set by Github Actions
-  USE_GITHUB_DATA: "true"
-  REACT_APP_MEDIUM_USERNAME: "nimitmk7" # Change this to your medium username
 on:
   workflow_dispatch:
   push:
@@ -31,12 +25,19 @@ jobs:
           cache: "npm"
 
       - name: Install and Build 🔧 # Build the Project
+        env:
+          CI: false
+          GITHUB_USERNAME: "nimitmk7"
+          REACT_APP_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USE_GITHUB_DATA: "true"
+          REACT_APP_MEDIUM_USERNAME: "nimitmk7"
         run: |
           npm ci
           npm run build
+
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This is provided by GitHub.
-          BRANCH: gh-pages # The branch the action should deploy to.
-          FOLDER: build # The folder the action should deploy.
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: gh-pages
+          folder: build
