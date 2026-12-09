@@ -78,7 +78,9 @@ if (USE_GITHUB_DATA === "true") {
 
       console.log(`statusCode: ${res.statusCode}`);
       if (res.statusCode !== 200) {
-        throw new Error(ERR.requestFailed);
+        res.resume();
+        console.warn(ERR.requestFailed);
+        return;
       }
 
       res.on("data", (d) => {
@@ -92,8 +94,12 @@ if (USE_GITHUB_DATA === "true") {
       });
     });
 
+    req.setTimeout(10000, () => {
+      req.destroy(new Error("GitHub request timed out"));
+    });
+
     req.on("error", (error) => {
-      throw error;
+      console.warn(`GitHub fetch failed: ${error.message}`);
     });
 
     req.write(data);
