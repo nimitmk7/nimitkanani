@@ -1,54 +1,74 @@
-import React, { Suspense, useContext } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import "./twitter.scss";
 import Loading from "../loading/Loading";
-import { TwitterTimelineEmbed } from "react-twitter-embed";
 import { twitterDetails } from "../../portfolio";
 import StyleContext from "../../contexts/StyleContext";
 
-const renderLoader = () => <Loading />;
-const cantDisplayError =
-  "<div className='centerContent'><h2>Can't load? Check privacy protection settings</h2></div>";
-
-function timeOut() {
-  setTimeout(function () {
-    if (!document.getElementById("twitter").innerHTML.includes("iframe")) {
-      document.getElementById("twitter").innerHTML = cantDisplayError;
-    }
-  }, 10000);
-}
-var widthScreen = window.screen.width;
-
 export default function Twitter() {
   const { isDark } = useContext(StyleContext);
+  const containerRef = useRef(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    if (!twitterDetails.display || !twitterDetails.userName) {
+      return;
+    }
+
+    setLoadFailed(false);
+
+    const existingScript = document.querySelector(
+      'script[src="https://platform.twitter.com/widgets.js"]',
+    );
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://platform.twitter.com/widgets.js";
+      script.async = true;
+      script.charset = "utf-8";
+      document.body.appendChild(script);
+    } else if (window.twttr?.widgets?.load && containerRef.current) {
+      window.twttr.widgets.load(containerRef.current);
+    }
+
+    const timer = setTimeout(() => {
+      if (
+        containerRef.current &&
+        !containerRef.current.querySelector("iframe")
+      ) {
+        setLoadFailed(true);
+      }
+    }, 10000);
+
+    return () => clearTimeout(timer);
+  }, [isDark]);
 
   if (!twitterDetails.display) {
     return null;
   }
   if (!twitterDetails.userName) {
     console.error("Twitter username for twitter section is missing");
-  }
-  if (twitterDetails.userName) {
-    return (
-      <Suspense fallback={renderLoader()}>
-        <div className="tw-main-div" id="twitter">
-          <div className="centerContent">
-            <TwitterTimelineEmbed
-              sourceType="profile"
-              screenName={twitterDetails.userName}
-              options={{ height: 400, width: { widthScreen } }}
-              placeholder={renderLoader()}
-              autoHeight={false}
-              borderColor="#fff"
-              key={isDark ? "1" : "2"}
-              theme={isDark ? "dark" : "light"}
-              noFooter={true}
-              onload={timeOut()}
-            />
-          </div>
-        </div>
-      </Suspense>
-    );
-  } else {
     return null;
   }
+
+  return (
+    <div className="tw-main-div" id="twitter" ref={containerRef}>
+      <div className="centerContent">
+        {loadFailed ? (
+          <h2>Can't load? Check privacy protection settings</h2>
+        ) : (
+          <a
+            key={isDark ? "dark" : "light"}
+            className="twitter-timeline"
+            data-height="400"
+            data-theme={isDark ? "dark" : "light"}
+            data-border-color="#fff"
+            data-chrome="nofooter"
+            href={`https://twitter.com/${encodeURIComponent(twitterDetails.userName)}`}
+            rel="noopener noreferrer"
+          >
+            <Loading />
+          </a>
+        )}
+      </div>
+    </div>
+  );
 }

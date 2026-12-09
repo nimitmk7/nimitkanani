@@ -1,20 +1,20 @@
-import React, { useState, createRef } from "react";
+import React, { useState, useRef } from "react";
 import "./ExperienceCard.scss";
-import ColorThief from "colorthief";
+import { getColorSync } from "colorthief";
 
 export default function ExperienceCard({ cardInfo, isDark }) {
-  const [colorArrays, setColorArrays] = useState([]);
-  const imgRef = createRef();
+  const [bannerColor, setBannerColor] = useState(null);
+  const imgRef = useRef(null);
 
   function getColorArrays() {
-    const colorThief = new ColorThief();
-    setColorArrays(colorThief.getColor(imgRef.current));
-  }
-
-  function rgb(values) {
-    return typeof values === "undefined"
-      ? null
-      : "rgb(" + values.join(", ") + ")";
+    try {
+      const color = getColorSync(imgRef.current);
+      if (color) {
+        setBannerColor(color.css());
+      }
+    } catch {
+      setBannerColor(null);
+    }
   }
 
   const GetDescBullets = ({ descBullets, isDark }) => {
@@ -32,10 +32,7 @@ export default function ExperienceCard({ cardInfo, isDark }) {
 
   return (
     <div className={isDark ? "experience-card-dark" : "experience-card"}>
-      <div
-        style={{ background: rgb(colorArrays) }}
-        className="experience-banner"
-      >
+      <div style={{ background: bannerColor }} className="experience-banner">
         <div className="experience-blurred_div"></div>
         <div className="experience-div-company">
           <h5 className="experience-text-company">{cardInfo.company}</h5>

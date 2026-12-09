@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import "./StartupProjects.scss";
 import { bigProjects } from "../../portfolio";
-import { Fade } from "react-reveal";
+import { Fade } from "../../components/reveal/Reveal";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function StartupProject() {
@@ -9,8 +9,10 @@ export default function StartupProject() {
     if (!url) {
       return;
     }
-    var win = window.open(url, "_blank");
-    win.focus();
+    const win = window.open(url, "_blank", "noopener,noreferrer");
+    if (win) {
+      win.focus();
+    }
   }
 
   const { isDark } = useContext(StyleContext);

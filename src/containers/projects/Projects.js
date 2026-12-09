@@ -3,8 +3,8 @@ import "./Project.scss";
 import projectSection from "../../portfolio"; // Import project data
 
 export default function Projects() {
-  const GithubRepoCard = lazy(() =>
-    import("../../components/githubRepoCard/GithubRepoCard")
+  const GithubRepoCard = lazy(
+    () => import("../../components/githubRepoCard/GithubRepoCard"),
   );
   const renderLoader = () => <div>Loading...</div>;
   const [projects, setProjects] = useState([]);

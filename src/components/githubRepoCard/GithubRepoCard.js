@@ -1,6 +1,6 @@
 import React from "react";
 import "./GithubRepoCard.scss";
-import { Fade } from "react-reveal";
+import { Fade } from "../reveal/Reveal";
 import { formatFileSizeDisplay } from "../../utils";
 
 export default function GithubRepoCard({ repo, isDark }) {
@@ -9,8 +9,10 @@ export default function GithubRepoCard({ repo, isDark }) {
       console.log(`URL in ${name} is undefined`);
       return;
     }
-    var win = window.open(url, "_blank");
-    win.focus();
+    const win = window.open(url, "_blank", "noopener,noreferrer");
+    if (win) {
+      win.focus();
+    }
   }
 
   return (
