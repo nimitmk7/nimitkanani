@@ -2,8 +2,40 @@
 
 // To change portfolio colors globally go to the  _globalColor.scss file
 
-import emoji from "react-easy-emoji";
+import emoji from "./utils/emoji";
 import splashAnimation from "./assets/lottie/splashAnimation"; // Rename to your file name for custom animation
+import javaIcon from "./assets/skills/java.png";
+import pythonIcon from "./assets/skills/python.png";
+import typescriptIcon from "./assets/skills/typescript.png";
+import awsIcon from "./assets/skills/aws.png";
+import dockerIcon from "./assets/skills/docker.png";
+import kubernetesIcon from "./assets/skills/kubernetes.png";
+import terraformIcon from "./assets/skills/terraform.png";
+import tensorflowIcon from "./assets/skills/tensorflow.png";
+import pytorchIcon from "./assets/skills/pytorch.png";
+import mlflowIcon from "./assets/skills/mlflow.png";
+import opencvIcon from "./assets/skills/opencv.png";
+import huggingfaceIcon from "./assets/skills/huggingface.png";
+import kafkaIcon from "./assets/skills/kafka.png";
+import sparkIcon from "./assets/skills/spark.png";
+import hadoopIcon from "./assets/skills/hadoop.png";
+import mysqlIcon from "./assets/skills/mysql.png";
+import postgresqlIcon from "./assets/skills/postgresql.png";
+import redisIcon from "./assets/skills/redis.png";
+import dynamodbIcon from "./assets/skills/dynamodb.png";
+import snowflakeIcon from "./assets/skills/snowflake.png";
+import redshiftIcon from "./assets/skills/redshift.png";
+import bigqueryIcon from "./assets/skills/bigquery.png";
+import influxdbIcon from "./assets/skills/influxdb.png";
+import nyuLogo from "./assets/images/nyuLogo.png";
+import bitsLogo from "./assets/images/bitsLogo.png";
+import sovaiLogo from "./assets/images/sovaiLogo.png";
+import hevoDataLogo from "./assets/images/hevoDataLogo.png";
+import saayaHealthLogo from "./assets/images/saayaHealthLogo.webp";
+import nextuLogo from "./assets/images/nextuLogo.webp";
+import codeInLogo from "./assets/images/codeInLogo.webp";
+import googleAssistantLogo from "./assets/images/googleAssistantLogo.webp";
+import pwaLogo from "./assets/images/pwaLogo.webp";
 
 // Splash Screen
 
@@ -23,7 +55,7 @@ const greeting = {
   username: "Nimit Kanani",
   title: "Hi, I am Nimit",
   subTitle: emoji(
-    "A passionate Software Engineer 🚀  with experience in building scalable data systems and AI solutions."
+    "A passionate Software Engineer 🚀  with experience in building scalable data systems and AI solutions.",
   ),
   resumeLink:
     "https://drive.google.com/file/d/12n60LZVIdNLT4YW8ct2gsP9EhaBq6Hbn/view?usp=sharing",
@@ -50,105 +82,104 @@ const skillsSection = {
   programmingLanguages: [
     {
       skillName: "Java",
-      imagePath: require("./assets/skills/java.png"),
+      imagePath: javaIcon,
     },
     {
       skillName: "Python",
-      imagePath: require("./assets/skills/python.png"),
+      imagePath: pythonIcon,
     },
     {
       skillName: "Typescript",
-      imagePath: require("./assets/skills/typescript.png"),
+      imagePath: typescriptIcon,
     },
   ],
   devOps: [
     {
       skillName: "Amazon Web Services",
-      imagePath: require("./assets/skills/aws.png"),
+      imagePath: awsIcon,
     },
     {
       skillName: "Docker",
-      imagePath: require("./assets/skills/docker.png"),
+      imagePath: dockerIcon,
     },
     {
       skillName: "Kubernetes",
-      imagePath: require("./assets/skills/kubernetes.png"),
+      imagePath: kubernetesIcon,
     },
     {
       skillName: "Terraform",
-      imagePath: require("./assets/skills/terraform.png"),
+      imagePath: terraformIcon,
     },
   ],
   mlTools: [
     {
       skillName: "TensorFlow",
-      imagePath: require("./assets/skills/tensorflow.png"),
+      imagePath: tensorflowIcon,
     },
     {
       skillName: "PyTorch",
-      imagePath: require("./assets/skills/pytorch.png"),
+      imagePath: pytorchIcon,
     },
     {
       skillName: "MLFlow",
-      imagePath: require("./assets/skills/mlflow.png"),
+      imagePath: mlflowIcon,
     },
     {
       skillName: "OpenCV",
-      imagePath: require("./assets/skills/opencv.png"),
+      imagePath: opencvIcon,
     },
     {
       skillName: "HuggingFace",
-      imagePath: require("./assets/skills/huggingface.png"),
+      imagePath: huggingfaceIcon,
     },
   ],
   dataProcessing: [
     {
       skillName: "Apache Kafka",
-      imagePath: require("./assets/skills/kafka.png"),
+      imagePath: kafkaIcon,
     },
     {
       skillName: "Apache Spark",
-      imagePath: require("./assets/skills/spark.png"),
+      imagePath: sparkIcon,
     },
     {
       skillName: "Hadoop",
-      imagePath: require("./assets/skills/hadoop.png"),
+      imagePath: hadoopIcon,
     },
   ],
   databases: [
     {
       skillName: "MySQL",
-      imagePath: require("./assets/skills/mysql.png"),
+      imagePath: mysqlIcon,
     },
     {
       skillName: "PostgreSQL",
-      imagePath: require("./assets/skills/postgresql.png"),
+      imagePath: postgresqlIcon,
     },
     {
       skillName: "Redis",
-      imagePath: require("./assets/skills/redis.png"),
+      imagePath: redisIcon,
     },
     {
       skillName: "DynamoDB",
-      imagePath: require("./assets/skills/dynamodb.png"),
+      imagePath: dynamodbIcon,
     },
     {
       skillName: "Snowflake",
-      imagePath: require("./assets/skills/snowflake.png"),
+      imagePath: snowflakeIcon,
     },
     {
       skillName: "Amazon Redshift",
-      imagePath: require("./assets/skills/redshift.png"),
+      imagePath: redshiftIcon,
     },
     {
       skillName: "Google BigQuery",
-      imagePath: require("./assets/skills/bigquery.png"),
+      imagePath: bigqueryIcon,
     },
     {
       skillName: "InfluxDB",
-      imagePath: require("./assets/skills/influxdb.png"),
+      imagePath: influxdbIcon,
     },
-    ,
   ],
   display: true,
 };
@@ -160,7 +191,7 @@ const educationInfo = {
   schools: [
     {
       schoolName: "New York University",
-      logo: require("./assets/images/nyuLogo.png"),
+      logo: nyuLogo,
       subHeader: "Master of Science in Computer Science",
       duration: "September 2023 - May 2025",
       //desc: "Participated in the research of XXX and published 3 papers.",
@@ -171,7 +202,7 @@ const educationInfo = {
     },
     {
       schoolName: "Birla Institute of Technology and Science, Pilani",
-      logo: require("./assets/images/bitsLogo.png"),
+      logo: bitsLogo,
       subHeader:
         "Dual Degree: Master of Science in Economics, Bachelor of Engineering in Computer Science",
       duration: "August 2016 - July 2021",
@@ -208,7 +239,7 @@ const workExperiences = {
     {
       role: "Quantitative Developer Intern",
       company: "Sov AI",
-      companylogo: require("./assets/images/sovaiLogo.png"),
+      companylogo: sovaiLogo,
       date: "June 2024 – Dec 2024",
       desc: "Developed a Python software package for extracting and parsing patent data and subsequently mapping it to stock market tickers.",
       //descBullets: [
@@ -219,7 +250,7 @@ const workExperiences = {
     {
       role: "Software Development Engineer",
       company: "Hevo Data",
-      companylogo: require("./assets/images/hevoDataLogo.png"),
+      companylogo: hevoDataLogo,
       date: "July 2020 - June 2023",
       desc: "Backend developer in the ETL/ELT data pipelines domain, worked on a variety of tasks related to billing, data transformations, and scaling the product. Also served as a core member of the on-call team to ensure high availability of the product.",
       //descBullets: [
@@ -249,7 +280,7 @@ const bigProjects = {
   subtitle: "SOME STARTUPS AND COMPANIES THAT I HELPED TO CREATE THEIR TECH",
   projects: [
     {
-      image: require("./assets/images/saayaHealthLogo.webp"),
+      image: saayaHealthLogo,
       projectName: "Saayahealth",
       projectDesc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
       footerLink: [
@@ -261,7 +292,7 @@ const bigProjects = {
       ],
     },
     {
-      image: require("./assets/images/nextuLogo.webp"),
+      image: nextuLogo,
       projectName: "Nextu",
       projectDesc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
       footerLink: [
@@ -288,7 +319,7 @@ const achievementSection = {
       title: "Google Code-In Finalist",
       subtitle:
         "First Pakistani to be selected as Google Code-in Finalist from 4000 students from 77 different countries.",
-      image: require("./assets/images/codeInLogo.webp"),
+      image: codeInLogo,
       imageAlt: "Google Code-In Logo",
       footerLink: [
         {
@@ -309,7 +340,7 @@ const achievementSection = {
       title: "Google Assistant Action",
       subtitle:
         "Developed a Google Assistant Action JavaScript Guru that is available on 2 Billion devices world wide.",
-      image: require("./assets/images/googleAssistantLogo.webp"),
+      image: googleAssistantLogo,
       imageAlt: "Google Assistant Action Logo",
       footerLink: [
         {
@@ -322,7 +353,7 @@ const achievementSection = {
     {
       title: "PWA Web App Developer",
       subtitle: "Completed Certifcation from SMIT for PWA Web App Development",
-      image: require("./assets/images/pwaLogo.webp"),
+      image: pwaLogo,
       imageAlt: "PWA Logo",
       footerLink: [
         { name: "Certification", url: "" },

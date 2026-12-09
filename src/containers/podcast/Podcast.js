@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import "./Podcast.scss";
 import { podcastSection } from "../../portfolio";
-import { Fade } from "react-reveal";
+import { Fade } from "../../components/reveal/Reveal";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function Podcast() {
@@ -32,7 +32,7 @@ export default function Podcast() {
           {podcastSection.podcast.map((podcastLink, i) => {
             if (!podcastLink) {
               console.log(
-                `Podcast link for ${podcastSection.title} is missing`
+                `Podcast link for ${podcastSection.title} is missing`,
               );
             }
             return (
