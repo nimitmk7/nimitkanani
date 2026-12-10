@@ -29,6 +29,8 @@ import bigqueryIcon from "./assets/skills/bigquery.png";
 import influxdbIcon from "./assets/skills/influxdb.png";
 import nyuLogo from "./assets/images/nyuLogo.png";
 import bitsLogo from "./assets/images/bitsLogo.png";
+import googleLogo from "./assets/images/googleLogo.png";
+import visaLogo from "./assets/images/visaLogo.png";
 import sovaiLogo from "./assets/images/sovaiLogo.png";
 import hevoDataLogo from "./assets/images/hevoDataLogo.png";
 import saayaHealthLogo from "./assets/images/saayaHealthLogo.webp";
@@ -236,6 +238,20 @@ const techStack = {
 const workExperiences = {
   display: true, //Set it to true to show workExperiences Section
   experience: [
+    {
+      role: "Software Engineer",
+      company: "Google",
+      companylogo: googleLogo,
+      date: "Jan 2026 – Present",
+      desc: "Software Engineer on the Play Monetary Abuse Team.",
+    },
+    {
+      role: "Machine Learning Engineer",
+      company: "Visa",
+      companylogo: visaLogo,
+      date: "Jul 2025 – Jan 2026",
+      desc: "Machine Learning Engineer on the AI as a Service Hyperscale Platform team.",
+    },
     {
       role: "Quantitative Developer Intern",
       company: "Sov AI",
