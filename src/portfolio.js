@@ -243,14 +243,14 @@ const workExperiences = {
       company: "Google",
       companylogo: googleLogo,
       date: "Jan 2026 – Present",
-      desc: "Software Engineer on the Play Monetary Abuse Team.",
+      desc: "Play Monetary Abuse Team",
     },
     {
       role: "Machine Learning Engineer",
       company: "Visa",
       companylogo: visaLogo,
       date: "Jul 2025 – Jan 2026",
-      desc: "Machine Learning Engineer on the AI as a Service Hyperscale Platform team.",
+      desc: "AI as a Service Hyperscale Platform Team",
     },
     {
       role: "Quantitative Developer Intern",
